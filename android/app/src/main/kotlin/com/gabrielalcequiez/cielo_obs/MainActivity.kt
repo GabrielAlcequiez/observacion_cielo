@@ -1,4 +1,4 @@
-package com.example.observacion_cielo
+package com.gabrielalcequiez.cielo_obs
 
 import io.flutter.embedding.android.FlutterActivity
 
