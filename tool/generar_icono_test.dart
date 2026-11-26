@@ -6,7 +6,6 @@
 //
 // La matrícula se lee de AppConfig.matricula (lib/config/app_config.dart).
 import 'dart:io';
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
