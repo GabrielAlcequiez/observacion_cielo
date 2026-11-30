@@ -18,8 +18,8 @@ Todo se guarda **solo en el dispositivo** (SQLite). No usa cuentas, nube ni serv
 | **Listado con filtros** | Por categoría, rango de fechas y lugar (consultas SQL) |
 | **Detalle** | Datos completos, foto a pantalla completa, reproductor de voz y mapa |
 | **Mapa offline** | Contorno de RD incluido en la app + punto de la observación. Con internet se superpone OpenStreetMap |
-| **Acerca de** | Foto, nombre y apellido, matrícula y frase motivadora (editable) |
-| **Borrar Todo** | Elimina observaciones, fotos, audios, perfil y preferencias. Pide escribir `BORRAR` |
+| **Acerca de** | Foto, nombre y apellido, matrícula y frase motivadora (editable). Por defecto: Gabriel Alcequiez · 2025-1062, con la foto incluida en la app |
+| **Borrar Todo** | Elimina observaciones, fotos, audios, el perfil editado y las preferencias (el perfil vuelve a los datos por defecto). Pide escribir `BORRAR` |
 | **Tema** | Noche (por defecto), Día o Sistema |
 | **Exportar (opcional)** | Compartir una observación (JSON + foto) o todas (JSON) |
 
@@ -108,9 +108,13 @@ flutter build apk --release      # genera build/app/outputs/flutter-apk/app-rele
 > El APK de release se firma con la clave de depuración (suficiente para esta entrega).
 > Para publicar en una tienda habría que crear una clave propia.
 
-## 🪪 Cambiar la matrícula
+## 🪪 Datos del observador y matrícula
 
-La matrícula aparece en tres sitios; cámbiala **antes** de compilar el APK:
+Los datos por defecto de **Acerca de** viven en `lib/config/app_config.dart` (`nombre`,
+`apellido`, `matricula`) y la foto en `assets/perfil/2x2.jpg` (`AppConfig.fotoAsset`).
+Dentro de la app se pueden cambiar desde **Acerca de → Editar perfil**.
+
+Si cambias la matrícula, actualiza estos sitios **antes** de compilar el APK:
 
 1. `lib/config/app_config.dart` → `AppConfig.matricula`
 2. `android/app/src/main/AndroidManifest.xml` → `android:label="cielo_obs_<matrícula>"`
@@ -120,8 +124,6 @@ La matrícula aparece en tres sitios; cámbiala **antes** de compilar el APK:
 flutter test tool/generar_icono_test.dart
 dart run flutter_launcher_icons
 ```
-
-El nombre, apellido y matrícula que se muestran en **Acerca de** se editan dentro de la app.
 
 ## 📴 Funcionamiento offline
 
