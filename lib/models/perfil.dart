@@ -3,8 +3,8 @@ import '../config/app_config.dart';
 /// Perfil del observador (una sola fila, `id = 1`). Refleja la tabla `perfil`.
 class Perfil {
   const Perfil({
-    this.nombre = '',
-    this.apellido = '',
+    this.nombre = AppConfig.nombre,
+    this.apellido = AppConfig.apellido,
     this.matricula = AppConfig.matricula,
     this.fotoPath,
     this.frase = AppConfig.fraseDefecto,
@@ -46,8 +46,8 @@ class Perfil {
   };
 
   factory Perfil.fromMap(Map<String, Object?> m) => Perfil(
-    nombre: (m['nombre'] as String?) ?? '',
-    apellido: (m['apellido'] as String?) ?? '',
+    nombre: (m['nombre'] as String?) ?? AppConfig.nombre,
+    apellido: (m['apellido'] as String?) ?? AppConfig.apellido,
     matricula: (m['matricula'] as String?) ?? AppConfig.matricula,
     fotoPath: m['foto_path'] as String?,
     frase: (m['frase'] as String?) ?? AppConfig.fraseDefecto,

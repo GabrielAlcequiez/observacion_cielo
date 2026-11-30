@@ -163,9 +163,23 @@ class _Avatar extends StatelessWidget {
         backgroundImage: existe
             ? ResizeImage(FileImage(File(fotoPath!)), width: 400)
             : null,
+        // Sin foto elegida en la app: foto incluida (assets/perfil/2x2.jpg)
+        // y, si aún no existe, un ícono genérico.
         child: existe
             ? null
-            : Icon(Icons.person, size: 64, color: c.onSurfaceVariant),
+            : ClipOval(
+                child: Image.asset(
+                  AppConfig.fotoAsset,
+                  width: radio * 2,
+                  height: radio * 2,
+                  fit: BoxFit.cover,
+                  // Retrato vertical: recorta hacia arriba para centrar la cara.
+                  alignment: const Alignment(0, -0.35),
+                  cacheWidth: 400,
+                  errorBuilder: (_, _, _) =>
+                      Icon(Icons.person, size: 64, color: c.onSurfaceVariant),
+                ),
+              ),
       ),
     );
   }

@@ -117,7 +117,9 @@ void main() {
 
   test('perfil: devuelve valores por defecto y guarda una sola fila', () async {
     final perfiles = PerfilRepository.instance;
-    expect((await perfiles.obtener()).estaVacio, isTrue);
+    final porDefecto = await perfiles.obtener();
+    expect(porDefecto.nombreCompleto, 'Gabriel Alcequiez');
+    expect(porDefecto.matricula, '2025-1062');
 
     await perfiles.guardar(
       const Perfil(nombre: 'Ana', apellido: 'Pérez', matricula: '20241234'),
@@ -135,6 +137,9 @@ void main() {
     await PerfilRepository.instance.guardar(const Perfil(nombre: 'Ana'));
     await AppDatabase.instance.eliminarArchivo();
     expect(await repo.contar(), 0);
-    expect((await PerfilRepository.instance.obtener()).estaVacio, isTrue);
+    // El perfil editado desaparece: vuelve a los datos por defecto de la app.
+    final perfil = await PerfilRepository.instance.obtener();
+    expect(perfil.nombre, isNot('Ana'));
+    expect(perfil.nombreCompleto, 'Gabriel Alcequiez');
   });
 }

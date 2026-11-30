@@ -1,14 +1,21 @@
 /// Constantes globales de la aplicación.
 ///
-/// La matrícula se define aquí y SOLO aquí (más el `android:label` del
-/// manifest y el ícono). Cámbiala antes de generar el ícono y el APK.
+/// La matrícula se define aquí (más el `android:label` del manifest y el
+/// ícono). Si la cambias, regenera el ícono y el APK.
 class AppConfig {
   AppConfig._();
 
   static const String nombreApp = 'cielo_obs';
 
-  /// Matrícula del estudiante. Reemplazar `XXXXXXXX` por la real.
-  static const String matricula = 'XXXXXXXX';
+  /// Datos del observador por defecto (se editan en "Acerca de").
+  static const String nombre = 'Gabriel';
+  static const String apellido = 'Alcequiez';
+
+  /// Matrícula del estudiante.
+  static const String matricula = '2025-1062';
+
+  /// Foto por defecto del observador (se incluye dentro de la app).
+  static const String fotoAsset = 'assets/perfil/2x2.jpg';
 
   static const String version = '0.1.0';
 
